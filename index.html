@@ -1,501 +1,1387 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guía de Gimnasios – Cómic</title>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
-<style>
-body{--bg:#fffbe8;--dot:#0002;--card:#fff;--ink:#111;--edge:#111;--head:#e63946;--headtxt:#fff;--leadbg:#ffd93b;--leadtxt:#111;--line:#eef4ff;--turn:#fff0f0;--note:#e9ffe0;--itembg:#111;--itemtxt:#ffd93b;--accent:#2a6fdb;--title:#ffd93b;--shadow:#e63946}
-body[data-theme=noche]{--bg:#14121f;--dot:#ffffff14;--card:#241f38;--ink:#f1eeff;--edge:#000;--head:#6c3df0;--line:#2f2a4a;--turn:#3d2a4a;--note:#1f3a33;--itembg:#000;--accent:#8fb4ff;--shadow:#6c3df0}
-body[data-theme=fuego]{--bg:#fff1e0;--card:#fffaf3;--ink:#2b0d00;--edge:#2b0d00;--head:#d94a00;--leadbg:#ffb347;--line:#ffe9d6;--turn:#ffd9cc;--note:#fff3c4;--itembg:#4a1500;--itemtxt:#ffc46b;--accent:#c2410c;--title:#ffb703;--shadow:#d00000}
-body[data-theme=agua]{--bg:#e3f4ff;--ink:#00263d;--edge:#00263d;--head:#0a74da;--leadbg:#7fd1ff;--line:#e0f0ff;--turn:#d6ebff;--note:#dffaf6;--itembg:#003a63;--itemtxt:#9be0ff;--accent:#0a5cb5;--title:#7fd1ff;--shadow:#0a74da}
-body[data-theme=planta]{--bg:#eaf8e0;--ink:#10260a;--edge:#10260a;--head:#2e9b3a;--leadbg:#b7e86a;--line:#e6f6d8;--turn:#fff3d0;--note:#e0f7ee;--itembg:#1d4d17;--itemtxt:#c8f27a;--accent:#237a2c;--title:#b7e86a;--shadow:#2e9b3a}
-body[data-theme=electrico]{--bg:#fffbd0;--card:#fffef2;--ink:#1b1700;--edge:#1b1700;--head:#f2b800;--headtxt:#1b1700;--leadbg:#ffe45c;--line:#fff6bf;--turn:#ffe9a8;--note:#f1ffd9;--itembg:#1b1700;--itemtxt:#ffe45c;--accent:#9a7200;--title:#ffe45c;--shadow:#1b1700}
-body[data-theme=psiquico]{--bg:#fbe8fb;--ink:#2a0a33;--edge:#2a0a33;--head:#c13ac1;--leadbg:#f5a3f5;--line:#f6e0f8;--turn:#ffe0f0;--note:#ecebff;--itembg:#3b0d47;--itemtxt:#f7b8ff;--accent:#8e24aa;--title:#f5a3f5;--shadow:#8e24aa}
-body[data-theme=gameboy]{--bg:#c7d88a;--dot:#0f380f22;--card:#9bbc0f;--ink:#0f380f;--edge:#0f380f;--head:#306230;--headtxt:#e0f8d0;--leadbg:#8bac0f;--leadtxt:#0f380f;--line:#a8c92a;--turn:#8bac0f;--note:#b5d54a;--itembg:#0f380f;--itemtxt:#9bbc0f;--accent:#0f380f;--title:#e0f8d0;--shadow:#0f380f}
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmeo De Gyms 2026</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuente tipo cómic (Comic Neue) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Comic Neue"', '"Comic Sans MS"', 'cursive', 'sans-serif'],
+          },
+          colors: {
+            surface: '#0f172a',
+            panel: '#1e293b',
+            panelHover: '#26354d',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-header: rgba(11, 17, 32, 0.92);
+      --border-main: #1e293b;
+      --text-main: #f1f5f9;
+    }
+    body[data-theme="sunset"] {
+      --bg-main: #1a0f1f;
+      --bg-header: rgba(26, 15, 31, 0.92);
+      --border-main: #4a2040;
+      --text-main: #fdf2f8;
+    }
+    body[data-theme="forest"] {
+      --bg-main: #0c1f1a;
+      --bg-header: rgba(12, 31, 26, 0.92);
+      --border-main: #1b4332;
+      --text-main: #ecfdf5;
+    }
+    body[data-theme="retro"] {
+      --bg-main: #1e1b18;
+      --bg-header: rgba(30, 27, 24, 0.92);
+      --border-main: #4f463c;
+      --text-main: #fef3c7;
+    }
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-size: 18px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .theme-header {
+      background-color: var(--bg-header);
+      border-color: var(--border-main);
+    }
+    /* Scrollbar sutil estilo oscuro */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-main);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col" data-theme="dark">
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:'Comic Neue','Comic Sans MS',cursive;font-weight:700;color:var(--ink);background:var(--bg) radial-gradient(var(--dot) 1.5px,transparent 1.5px) 0 0/14px 14px;padding:18px 16px 48px;transition:background .3s;overflow-x:hidden}
-h1,h2,.bang{font-family:Bangers,'Comic Sans MS',cursive;letter-spacing:1.5px;font-weight:400}
+  <!-- Encabezado limpio -->
+  <header class="sticky top-0 z-40 theme-header backdrop-blur-md border-b shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <!-- Título -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-500 to-amber-500 flex items-center justify-center shadow-lg shadow-rose-500/20 shrink-0">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="9"></circle>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <circle cx="12" cy="12" r="2.5" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-wide text-white">
+            Farmeo De Gyms 2026
+          </h1>
+        </div>
 
-.wrap{max-width:960px;margin:0 auto}
-header{text-align:center;margin:0 auto 18px}
-h1{font-size:clamp(2.4rem,8vw,4.4rem);margin:0;line-height:1.05;color:var(--title);-webkit-text-stroke:3px var(--edge);text-shadow:5px 5px 0 var(--shadow)}
-.subtitle{font-size:1.3rem;margin-top:4px}
+        <!-- Botón Equipo usado y selector de Themes -->
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="https://pokepast.es/32da2ff26fa4be54"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 text-white shadow-lg shadow-rose-500/20 transition-all"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+            </svg>
+            Equipo usado
+          </a>
 
-.toolbar{position:sticky;top:10px;z-index:30;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:10px 14px;margin:0 auto 22px;width:fit-content;max-width:100%;background:var(--card);border:4px solid var(--edge);border-radius:14px;box-shadow:6px 6px 0 var(--edge)}
-.teambtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 18px;font-family:Bangers,'Comic Sans MS',cursive;font-size:1.35rem;letter-spacing:1px;text-decoration:none;color:var(--headtxt);background:var(--head);border:3px solid var(--edge);border-radius:999px;box-shadow:4px 4px 0 var(--edge);cursor:pointer;transition:transform .12s,filter .12s;line-height:1.1;white-space:nowrap}
-.teambtn:hover{transform:translateY(-1px);filter:brightness(1.06)}
-.teambtn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--edge)}
+          <div class="flex items-center gap-2 bg-slate-900/70 border border-slate-700 rounded-xl px-3 py-1.5">
+            <label for="themeSelect" class="text-xs font-bold text-slate-300">Theme:</label>
+            <select
+              id="themeSelect"
+              class="bg-transparent text-sm font-bold text-amber-300 focus:outline-none cursor-pointer"
+            >
+              <option value="dark" class="bg-slate-900 text-white">Oscuro</option>
+              <option value="sunset" class="bg-slate-900 text-white">Atardecer</option>
+              <option value="forest" class="bg-slate-900 text-white">Bosque</option>
+              <option value="retro" class="bg-slate-900 text-white">Retro</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
 
-.themes{display:none;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto 22px;max-width:780px;padding:12px;background:var(--card);border:4px solid var(--edge);border-radius:14px;box-shadow:6px 6px 0 var(--edge)}
-.themes.open{display:flex;animation:pop .18s ease-out}
-@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
-.themes button{font-family:Bangers,cursive;font-size:1.08rem;letter-spacing:1px;border:3px solid var(--edge);background:var(--card);color:var(--ink);padding:4px 14px;border-radius:20px;cursor:pointer;box-shadow:3px 3px 0 var(--edge)}
-.themes button.on{background:var(--head);color:var(--headtxt)}
+  <!-- Contenido principal -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-.panel{margin:0 auto 24px;border:4px solid var(--edge);background:var(--card);padding:14px 16px;box-shadow:7px 7px 0 var(--edge);border-radius:12px}
-.panel h2{margin:0 0 12px;font-size:1.75rem;color:var(--accent);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.panel-count{font-family:'Comic Neue',cursive;font-size:.88rem;font-weight:700;padding:2px 10px;border:2px solid var(--edge);border-radius:999px;background:var(--leadbg);color:var(--leadtxt)}
+    <!-- Sección de Objetos Necesarios (Botón desplegable) -->
+    <section class="bg-slate-900/80 border border-slate-800 rounded-2xl shadow-xl overflow-hidden">
+      <button
+        type="button"
+        id="toggleItemsBtn"
+        class="w-full flex items-center justify-between gap-3 px-5 py-4 hover:bg-slate-800/60 transition-colors cursor-pointer"
+      >
+        <div class="flex items-center gap-2.5 text-left">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+          <span class="text-base sm:text-lg font-bold text-white">Objetos Necesarios (Checklist)</span>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <span id="itemsCountBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+            0 / 13 listos
+          </span>
+          <svg id="toggleItemsIcon" class="w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </div>
+      </button>
 
-.spr{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
-.spr figure{margin:0;padding:8px 6px;border:2px solid var(--edge);border-radius:10px;background:var(--line);display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:104px;text-align:center;font-size:.8rem;text-transform:capitalize;overflow:hidden}
-.spr-box{width:64px;height:64px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.spr img{max-width:64px;max-height:64px;width:auto;height:auto;object-fit:contain;image-rendering:pixelated;display:block}
-.spr figcaption{margin-top:4px;line-height:1.15;word-break:break-word}
+      <div id="itemsPanel" class="hidden px-5 pb-5 pt-2 border-t border-slate-800/80">
+        <p class="text-xs text-slate-400 mb-4">
+          Marca los objetos que ya compraste o tienes en tu mochila. El progreso se guarda automáticamente.
+        </p>
 
-/* Uno debajo del otro en cualquier resolución */
-.grid{display:flex;flex-direction:column;gap:24px}
-.gym{background:var(--card);border:4px solid var(--edge);border-radius:12px;box-shadow:7px 7px 0 var(--edge);padding:0 0 16px;display:flex;flex-direction:column;overflow:hidden;min-width:0;width:100%}
-.gym h2{margin:0 0 12px;padding:10px 16px;font-size:1.75rem;line-height:1.15;background:var(--head);color:var(--headtxt);border-bottom:4px solid var(--edge);text-shadow:2px 2px 0 var(--edge);overflow-wrap:anywhere}
+        <!-- Nota inicial destacada -->
+        <div class="mb-4 p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-start gap-3">
+          <span class="text-emerald-400 text-lg leading-none mt-0.5">★</span>
+          <div class="text-xs sm:text-sm text-emerald-200">
+            <span class="font-bold text-emerald-300">Nota inicial:</span> Comenzar con
+            <span class="font-semibold text-white">Weezing (Tabla Oscura)</span> y
+            <span class="font-semibold text-white">Blastoise (Pañuelo Elegido)</span>.
+          </div>
+        </div>
 
-.lead,.vs,.line,.note,.item{margin:6px 16px;min-width:0;overflow-wrap:anywhere}
-.lead{margin-top:6px;margin-bottom:16px;padding:10px 14px;background:var(--leadbg);color:var(--leadtxt);border:3px solid var(--edge);border-radius:14px;position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.lead:after{content:"";position:absolute;left:24px;bottom:-13px;border:7px solid transparent;border-top-color:var(--edge)}
-.lead-sprites{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
-.vs{margin-top:14px;padding-bottom:6px;font-family:Bangers,cursive;font-size:1.3rem;line-height:1.2;color:var(--accent);border-bottom:3px dashed var(--edge);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.vs img,.lead img{width:46px;height:46px;object-fit:contain;image-rendering:pixelated;flex-shrink:0}
-.line{padding:6px 12px;border-left:5px solid var(--accent);background:var(--line);border-radius:0 6px 6px 0;line-height:1.4}
-.turn{border-left-color:var(--head);background:var(--turn)}
-.note{padding:7px 12px;background:var(--note);border:2px dashed var(--edge);border-radius:8px;font-size:.96rem;line-height:1.35}
-.item{margin-top:10px;padding:8px 14px;background:var(--itembg);color:var(--itemtxt);font-family:Bangers,cursive;font-size:1.18rem;letter-spacing:.8px;border-radius:6px;border:2px solid var(--edge);line-height:1.2}
+        <!-- Grid de objetos -->
+        <div id="itemsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+    </section>
 
-.mv{display:inline-block;padding:1px 8px;margin:1px 2px;border:2px solid var(--edge);border-radius:999px;color:#fff;text-shadow:1px 1px 0 #000b;font-family:Bangers,'Comic Sans MS',cursive;font-weight:400;letter-spacing:.7px;font-size:1em;line-height:1.3;box-shadow:2px 2px 0 var(--edge);white-space:nowrap}
-.t-normal{background:#A8A77A}.t-fire{background:#EE8130}.t-water{background:#6390F0}.t-grass{background:#7AC74C}.t-electric{background:#F7D02C;color:#111;text-shadow:none}.t-ice{background:#96D9D6;color:#111;text-shadow:none}.t-fighting{background:#C22E28}.t-poison{background:#A33EA1}.t-ground{background:#E2BF65;color:#111;text-shadow:none}.t-flying{background:#A98FF3}.t-psychic{background:#F95587}.t-bug{background:#A6B91A}.t-rock{background:#B6A136}.t-ghost{background:#735797}.t-dragon{background:#6F35FC}.t-dark{background:#705746}.t-steel{background:#B7B7CE;color:#111;text-shadow:none}.t-fairy{background:#D685AD}
-.t-item{background:#fff;color:#111;text-shadow:none;border-style:dashed}
+    <!-- Leyenda de colores -->
+    <section class="bg-slate-900/50 border border-slate-800/80 rounded-2xl px-4 py-3 flex flex-wrap items-center gap-2 text-xs">
+      <span class="text-slate-400 font-semibold mr-1">Leyenda de tipos:</span>
+      <span class="px-2.5 py-0.5 rounded-md font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30">Agua</span>
+      <span class="px-2.5 py-0.5 rounded-md font-semibold bg-red-500/20 text-red-300 border border-red-500/30">Fuego</span>
+      <span class="px-2.5 py-0.5 rounded-md font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Hielo</span>
+      <span class="px-2.5 py-0.5 rounded-md font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">Siniestro</span>
+      <span class="px-2.5 py-0.5 rounded-md font-semibold bg-pink-500/20 text-pink-300 border border-pink-500/30">Psíquico</span>
+      <span class="px-2.5 py-0.5 rounded-md font-semibold bg-lime-500/20 text-lime-300 border border-lime-500/30">Bicho</span>
+      <span class="px-2.5 py-0.5 rounded-md font-semibold bg-slate-500/20 text-slate-300 border border-slate-500/30">Normal / Soporte</span>
+      <span class="px-2.5 py-0.5 rounded-md font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">Cambios / Objetos</span>
+      <span class="px-2.5 py-0.5 rounded-md font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Líderes / Lead</span>
+    </section>
 
-@media (max-width:640px){
-  body{padding:12px 10px 36px}
-  .toolbar{position:static;width:100%}
-  .lead,.vs,.line,.note,.item{margin-left:12px;margin-right:12px}
-  .spr{grid-template-columns:repeat(auto-fill,minmax(86px,1fr))}
-  .mv{white-space:normal}
-}
-</style></head><body data-theme="comic">
-<div class="wrap">
-<header>
-  <h1>¡GUÍA DE GIMNASIOS!</h1>
-  <div class="bang subtitle">Estrategias turno por turno · PokeMMO</div>
-</header>
+    <!-- Listado de Gimnasios -->
+    <section id="gymsContainer" class="space-y-4">
+      <!-- Renderizado por JS -->
+    </section>
 
-<nav class="toolbar" aria-label="Controles de guía">
-  <a class="teambtn" href="https://pokepast.es/32da2ff26fa4be54" target="_blank" rel="noopener noreferrer">⚔️ Equipo usado</a>
-  <button class="teambtn" id="themeToggle" type="button">🎨 Temas</button>
-</nav>
+    <!-- Mensaje sin resultados -->
+    <div id="emptyState" class="hidden text-center py-12 bg-slate-900/50 border border-dashed border-slate-700 rounded-2xl">
+      <p class="text-slate-300 font-semibold">No se encontraron gimnasios con ese filtro.</p>
+      <p class="text-xs text-slate-500 mt-1">Prueba buscando otro número, ciudad o Pokémon rival.</p>
+    </div>
 
-<div class="themes" id="themes"></div>
+    <!-- Banner de ruta completada -->
+    <section class="bg-gradient-to-br from-emerald-950/60 to-slate-900 border border-emerald-500/30 rounded-2xl p-6 text-center shadow-lg">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center mx-auto mb-3 text-emerald-400">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+        </svg>
+      </div>
+      <h3 class="text-base sm:text-lg font-bold text-white">¡Ruta Completa (#1 al #31)!</h3>
+      <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto mt-1">
+        Todos los gimnasios de Kanto, Johto, Sinnoh, Hoenn y Teselia están incluidos con sus estrategias, cambios de objetos y avisos de curación.
+      </p>
+    </section>
 
-<section class="panel">
-  <h2><span>⚡ Mi equipo</span><span class="panel-count">5 Pokémon</span></h2>
-  <div class="spr" id="team"></div>
-</section>
+  </main>
 
-<main class="grid" id="out"></main>
+  <footer class="border-t border-slate-800/80 py-5 text-center text-xs text-slate-500">
+    Guía interactiva de Ruta de Gimnasios (Gym Rerun) para PokeMMO • Datos guardados localmente en tu navegador
+  </footer>
 
-<section class="panel" style="margin-top:32px">
-  <h2><span>📖 Todos los Pokémon que aparecen</span><span class="panel-count" id="allCount"></span></h2>
-  <div class="spr" id="all"></div>
-</section>
-</div>
+  <!-- Script de datos y lógica interactiva -->
+  <script>
+    // Lista de objetos necesarios
+    const REQUIRED_ITEMS = [
+      { id: 'x-special', label: '20 Especiales X', sub: 'X Special' },
+      { id: 'x-speed', label: '5 Velocidades X', sub: 'X Speed' },
+      { id: 'x-accuracy', label: '5 Precisiones X', sub: 'X Accuracy' },
+      { id: 'potions', label: '50 Pociones', sub: 'Potions' },
+      { id: 'max-potion', label: '1 Poción Máxima', sub: 'Max Potion' },
+      { id: 'leppa', label: '2 Bayas Zanama', sub: 'Leppa Berry' },
+      { id: 'choice-scarf', label: '2 Pañuelos Elegidos', sub: 'Choice Scarf' },
+      { id: 'choice-specs', label: '2 Gafas Elegidas', sub: 'Choice Specs' },
+      { id: 'dread-plate', label: 'Tabla Oscura', sub: 'Dread Plate' },
+      { id: 'covert-cloak', label: 'Capa Furtiva', sub: 'Covert Cloak' },
+      { id: 'rocky-helmet', label: 'Casco Dentado', sub: 'Rocky Helmet' },
+      { id: 'cut-ocarina', label: 'Ocarina de Corte', sub: 'Cut Ocarina' },
+      { id: 'surf-ocarina', label: 'Ocarina de Surf', sub: 'Surf Ocarina' },
+    ];
 
-<script type="text/plain" id="src">
-GYM #1 CINNABAR
-Turn 1: Rain dance + Water Spout
-Turn 2-3 Water Spout + Assurance
-VS. arcanine or charizard
-Turn 1: Water Spout + switch to Vanilluxe
-Turn 2-3 Water Spout + Blizzard
-◆  Choice Specs to Blastoise
-GYM #2 SAFFRON
-Leading Typhlosion + Blastoise
-VS. Alakazam:
-Eruption + Water Spout
-VS. slowking
-Eruption + Dark Pulse
-VS. Snorlax
-Turn 1: X. Special(Blastoise) + Water Spout
-Turn 2: Eruption + X. Speed (Typhlosion)
-Turn 3: Eruption + Water Spout
-VS. Metagross
-Turn 1 Eruption + X. Speed Blastoise
-Turn 2-3: Eruption + Water Spout
-VS. Lapras
-Eruption + Dark Pulse
-Facing furret and sand slash:
- X. Special Blastoise + Dark Pulse sand slash
+    // Datos exactos de los 27 gimnasios (100% en español)
+    const GYMS_DATA = [
+      {
+        num: 1,
+        name: 'Isla Canela',
+        en: 'Cinnabar',
+        lead: 'Weezing (Tabla Oscura) + Blastoise (Pañuelo Elegido)',
+        matchups: [
+          {
+            title: 'Por defecto',
+            turns: [
+              'T1: Weezing Danza Lluvia + Blastoise Salpicar',
+              'T2-3: Blastoise Salpicar + Weezing Buena Baza',
+            ],
+          },
+          {
+            title: 'VS. Arcanine o Charizard',
+            turns: [
+              'T1: Blastoise Salpicar + Weezing cambiar a Vanilluxe',
+              'T2-3: Blastoise Salpicar + Vanilluxe Ventisca',
+            ],
+          },
+        ],
+        notes: ['Gafas Elegid a Blastoise'],
+      },
+      {
+        num: 2,
+        name: 'Ciudad Azafrán',
+        en: 'Saffron',
+        lead: 'Typhlosion + Blastoise',
+        matchups: [
+          { title: 'VS. Alakazam', turns: ['Typhlosion Estallido + Blastoise Salpicar'] },
+          { title: 'VS. Slowking', turns: ['Typhlosion Estallido + Blastoise Pulso Umbrío'] },
+          {
+            title: 'VS. Snorlax',
+            turns: [
+              'T1: Typhlosion Especial X a Blastoise + Salpicar',
+              'T2: Blastoise Velocidad X a Typhlosion + Estallido',
+              'T3: Typhlosion Estallido + Blastoise Salpicar',
+            ],
+          },
+          {
+            title: 'VS. Metagross',
+            turns: [
+              'T1: Blastoise Velocidad X a Typhlosion + Estallido',
+              'T2-3: Typhlosion Estallido + Blastoise Salpicar',
+            ],
+          },
+          { title: 'VS. Lapras', turns: ['Typhlosion Estallido + Blastoise Pulso Umbrío'] },
+          {
+            title: 'VS. Furret y Sandslash',
+            turns: ['Typhlosion Especial X a Blastoise + Pulso Umbrío (Sandslash)'],
+          },
+          {
+            title: 'VS. Furret y Mr. Mime',
+            turns: [
+              'T1: Cambiar a Meloetta + Blastoise Pulso Umbrío (Mr. Mime)',
+              'Siguiente turno: Meloetta Vozarrón + Blastoise Pulso Umbrío',
+            ],
+          },
+        ],
+        notes: ['Cinta Elegida a Weezing'],
+      },
+      {
+        num: 3,
+        name: 'Ciudad Azulona',
+        en: 'Celadon',
+        lead: 'Weezing + Blastoise',
+        matchups: [
+          {
+            title: 'Por defecto',
+            turns: ['T1: Weezing Explosión + Blastoise Salpicar', 'T2-3: Meloetta Vozarrón + Typhlosion Estallido'],
+          },
+          {
+            title: 'VS. Victreebel',
+            turns: ['T1: Weezing Explosión + Blastoise Salpicar', 'T2-3: Meloetta Psicocarga (Blissey) + Typhlosion Estallido'],
+          },
+          {
+            title: 'VS. Vileplume',
+            turns: ['T1: Weezing Explosión + Blastoise Salpicar', 'T2-3: Meloetta Psicocarga (Shiftry) + Typhlosion Estallido'],
+          },
+        ],
+        notes: [],
+      },
+      {
+        num: 4,
+        name: 'Ciudad Fucsia',
+        en: 'Fuchsia',
+        lead: 'Typhlosion (primer slot) + Meloetta',
+        matchups: [
+          {
+            title: 'VS. Weezing y Nidoqueen',
+            turns: [
+              'T1: Meloetta Velocidad X + Typhlosion Estallido',
+              'T2: Typhlosion Estallido + Meloetta Ida y Vuelta (Gengar)',
+              'T3: Vanilluxe Ventisca',
+            ],
+          },
+          {
+            title: 'VS. Weezing y Zoroark',
+            turns: [
+              'T1: Meloetta Velocidad X + Typhlosion Estallido',
+              'T2: Typhlosion Estallido + Meloetta Vozarrón',
+              'T3: Typhlosion Especial X + Meloetta Vozarrón',
+            ],
+          },
+          { title: 'VS. Beedrill', turns: ['Typhlosion Estallido + Meloetta Psicocarga (Beedrill, Swalot)'] },
+          { title: 'VS. Tentacruel', turns: ['Typhlosion Estallido + Meloetta Psicocarga (Tentacruel, Magmortar)'] },
+          { title: 'VS. Ariados', turns: ['Typhlosion Estallido + Meloetta Psicocarga (Ariados, Muk)'] },
+        ],
+        notes: ['Pañuelo Elegido a Typhlosion y Baya Zanama'],
+      },
+      {
+        num: 5,
+        name: 'Ciudad Carmín',
+        en: 'Vermilion',
+        lead: 'Meloetta + Typhlosion',
+        matchups: [
+          {
+            title: 'VS. Jolteon y Dodrio',
+            turns: ['T1: Typhlosion Especial X + Meloetta Vozarrón', 'T2-3: Meloetta Vozarrón + Typhlosion Calcinación'],
+          },
+          {
+            title: 'VS. Manectric y Electrode',
+            turns: ['T1: Meloetta Vozarrón + Typhlosion Estallido', 'T2-3: Meloetta Vozarrón + Typhlosion Estallido'],
+          },
+          {
+            title: 'VS. Pikachu (líderes)',
+            turns: ['T1: Typhlosion Especial X + Meloetta Vozarrón', 'T2-3: Meloetta Vozarrón + Typhlosion Calcinación'],
+          },
+          {
+            title: 'VS. Tangrowth',
+            turns: ['T1: Typhlosion Especial X + Meloetta Vozarrón', 'T2-3: Meloetta Vozarrón + Typhlosion Rapidez'],
+          },
+          {
+            title: 'VS. Raichu y Politoed',
+            turns: ['T1: Typhlosion Especial X + Meloetta Vozarrón', 'T2-3: Meloetta Vozarrón + Typhlosion Rapidez'],
+          },
+        ],
+        notes: ['Curar en Ciudad Olivo', 'Gafas Elegid a Typhlosion'],
+      },
+      {
+        num: 6,
+        name: 'Ciudad Olivo',
+        en: 'Olivine',
+        lead: 'Typhlosion + Weezing',
+        matchups: [
+          { title: 'Por defecto', turns: ['Typhlosion Estallido + Weezing Buena Baza'] },
+          {
+            title: 'VS. Metagross',
+            turns: ['T1: Weezing Especial X + Typhlosion Estallido', 'T2-3: Typhlosion Estallido + Weezing Buena Baza'],
+          },
+        ],
+        notes: [],
+      },
+      {
+        num: 7,
+        name: 'Pueblo Azalea',
+        en: 'Azalea',
+        lead: 'Blastoise + Weezing',
+        matchups: [
+          { title: 'Por defecto', turns: ['Blastoise Salpicar + Weezing Buena Baza'] },
+          { title: 'VS. Scyther', turns: ['Blastoise Salpicar + Weezing Calcinación'] },
+        ],
+        notes: [],
+      },
+      {
+        num: 8,
+        name: 'Ciudad Orquídea',
+        en: 'Cianwood',
+        lead: 'Blastoise + Meloetta',
+        matchups: [
+          {
+            title: 'VS. Poliwrath',
+            turns: [
+              'T1: Meloetta Psicocarga (Poliwrath) + Blastoise Salpicar',
+              'T2: Meloetta Especial X + Blastoise Salpicar',
+              'T3: Meloetta Psicocarga + Blastoise Salpicar',
+            ],
+          },
+          {
+            title: 'VS. Hitmonchan',
+            turns: ['T1: Meloetta Especial X + Blastoise Salpicar', 'T2-3: Meloetta Psicocarga (Poliwrath) + Blastoise Salpicar'],
+          },
+          {
+            title: 'VS. Breloom',
+            turns: ['T1: Meloetta Especial X + Blastoise Salpicar', 'T2-3: Meloetta Psicocarga (Poliwrath) + Blastoise Salpicar'],
+          },
+          {
+            title: 'VS. Machamp',
+            turns: ['T1: Meloetta Especial X + Blastoise Salpicar', 'T2-3: Meloetta Psicocarga (Poliwrath, Donphan) + Blastoise Salpicar'],
+          },
+          {
+            title: 'VS. Granbull',
+            turns: ['T1: Blastoise Especial X + Meloetta Vozarrón', 'T2-3: Meloetta Vozarrón + Blastoise Refuerzo'],
+          },
+        ],
+        notes: [],
+      },
+      {
+        num: 9,
+        name: 'Ciudad Trigal',
+        en: 'Goldenrod',
+        lead: 'Typhlosion + Meloetta',
+        matchups: [
+          { title: 'Por defecto', turns: ['Typhlosion Estallido + Meloetta Vozarrón'] },
+          {
+            title: 'VS. Cinccino',
+            turns: ['T1: Typhlosion Estallido + Meloetta Ida y Vuelta (Weezing)', 'T2-3: Typhlosion Estallido + Weezing Buena Baza'],
+          },
+        ],
+        notes: [],
+      },
+      {
+        num: 10,
+        name: 'Ciudad Endrino',
+        en: 'Blackthorn',
+        lead: 'Blastoise + Weezing',
+        matchups: [
+          {
+            title: 'Por defecto',
+            turns: ['T1: Blastoise Salpicar + Weezing Explosión', 'T2-3: Meloetta Vozarrón + Vanilluxe Ventisca'],
+          },
+          {
+            title: 'VS. Blastoise',
+            turns: ['T1: Weezing Explosión + Blastoise Sorpresa', 'T2-3: Meloetta Vozarrón + Vanilluxe Ventisca'],
+          },
+        ],
+        notes: ['Curar en Pueblo Caoba', 'Pañuelo Elegido a Weezing'],
+      },
+      {
+        num: 11,
+        name: 'Pueblo Caoba',
+        en: 'Mahogany',
+        lead: 'Typhlosion + Weezing',
+        matchups: [
+          {
+            title: 'VS. Froslass',
+            turns: [
+              'T1: Typhlosion Estallido + Weezing Buena Baza (Froslass)',
+              'T2: Weezing Especial X + Typhlosion Estallido',
+              'T3: Weezing Buena Baza + Typhlosion Estallido',
+            ],
+          },
+          { title: 'VS. Mamoswine', turns: ['Typhlosion Estallido + Weezing Calcinación'] },
+          {
+            title: 'VS. Glalie',
+            turns: ['T1: Weezing Especial X + Typhlosion Estallido', 'T2-3: Weezing Buena Baza (Weavile, Tentacruel) + Typhlosion Estallido'],
+          },
+          {
+            title: 'VS. Walrein',
+            turns: ['T1: Weezing Especial X + Typhlosion Estallido', 'T2-3: Weezing Buena Baza + Typhlosion Estallido'],
+          },
+          { title: 'VS. Articuno', turns: ['Weezing Buena Baza + Typhlosion Estallido'] },
+        ],
+        notes: ['Pañuelo Elegido a Blastoise'],
+      },
+      {
+        num: 12,
+        name: 'Ciudad Malva',
+        en: 'Violet',
+        lead: 'Vanilluxe + Blastoise',
+        matchups: [
+          { title: 'VS. Skarmory', turns: ['Vanilluxe Ventisca + Blastoise Salpicar'] },
+          {
+            title: 'VS. Articuno',
+            turns: [
+              'T1: Blastoise Salpicar + Vanilluxe Ventisca',
+              'T2: Blastoise Velocidad X + Vanilluxe Ventisca',
+              'T3: Blastoise Salpicar + Vanilluxe Ventisca',
+            ],
+          },
+          {
+            title: 'VS. Staraptor',
+            turns: ['T1: Blastoise Velocidad X + Vanilluxe Ventisca', 'T2: Blastoise Salpicar + Vanilluxe Ventisca'],
+          },
+          { title: 'VS. Zapdos', turns: ['Blastoise Salpicar + Meloetta Vozarrón'] },
+          {
+            title: 'VS. Pidgeot',
+            turns: ['T1: Blastoise Velocidad X + Vanilluxe Ventisca', 'T2: Blastoise Salpicar + Vanilluxe Ventisca'],
+          },
+        ],
+        notes: [],
+      },
+      {
+        num: 13,
+        name: 'Ciudad Rocavelo',
+        en: 'Veilstone',
+        lead: 'Typhlosion + Meloetta',
+        matchups: [
+          { title: 'Por defecto', turns: ['Typhlosion Estallido + Meloetta Refuerzo'] },
+          {
+            title: 'VS. Mienshao',
+            turns: ['T1: Typhlosion Estallido + cambiar a Vanilluxe', 'T2-3: Typhlosion Estallido + Meloetta Vozarrón'],
+          },
+          {
+            title: 'VS. Infernape',
+            turns: ['Typhlosion Estallido + Meloetta Psicocarga (Infernape, Dragonite)'],
+          },
+        ],
+        notes: ['Cinta Elegida a Weezing'],
+      },
+      {
+        num: 14,
+        name: 'Ciudad Pirita',
+        en: 'Oreburgh',
+        lead: 'Blastoise + Weezing',
+        matchups: [
+          { title: 'Por defecto', turns: ['Weezing Buena Baza + Blastoise Salpicar'] },
+          {
+            title: 'VS. Probopass',
+            turns: ['T1: Blastoise Salpicar + cambiar a Vanilluxe', 'T2-3: Blastoise Salpicar + Vanilluxe Ventisca'],
+          },
+          {
+            title: 'VS. Tyranitar y Excadrill',
+            turns: ['T1: Weezing Especial X + Blastoise Salpicar', 'T2-3: Weezing Buena Baza + Blastoise Salpicar'],
+          },
+        ],
+        notes: ['Baya Zanama a Blastoise si es necesario'],
+      },
+      {
+        num: 15,
+        name: 'Ciudad Marina',
+        en: 'Sunyshore',
+        lead: 'Blastoise + Meloetta',
+        matchups: [
+          { title: 'Por defecto', turns: ['Blastoise Salpicar + Meloetta Vozarrón'] },
+          { title: 'VS. Jolteon', turns: ['Blastoise Salpicar + Meloetta Refuerzo'] },
+          {
+            title: 'VS. Lanturn',
+            turns: [
+              'T1: Blastoise Especial X + Meloetta Vozarrón',
+              'T2: Blastoise Salpicar + Meloetta Vozarrón',
+              'T3: Blastoise Velocidad X (Meloetta) + Meloetta Vozarrón',
+            ],
+          },
+        ],
+        notes: [],
+      },
+      {
+        num: 16,
+        name: 'Ciudad Pradera',
+        en: 'Pastoria',
+        lead: 'Weezing + Blastoise (Atrás: Typhlosion y Meloetta)',
+        matchups: [
+          {
+            title: 'VS. Politoed',
+            turns: ['T1: Blastoise Sorpresa (cualquiera) + Weezing Explosión', 'T2-3: Vanilluxe Ventisca + Typhlosion Estallido'],
+          },
+          {
+            title: 'VS. Sharpedo',
+            turns: [
+              'T1: Blastoise Sorpresa (Sharpedo) + Weezing Explosión',
+              'T2: Blastoise Especial X + Meloetta Vozarrón',
+              'T3: Blastoise Refuerzo + Meloetta Vozarrón',
+            ],
+          },
+          {
+            title: 'VS. Gyarados',
+            turns: ['T1: Blastoise Sorpresa (cualquiera) + Weezing Explosión', 'T2-3: Meloetta Vozarrón + Typhlosion Estallido'],
+          },
+          {
+            title: 'VS. Pelipper',
+            turns: ['T1: Blastoise Sorpresa (Poliwrath) + Weezing Explosión', 'T2-3: Typhlosion Calcinación + Meloetta Vozarrón'],
+          },
+        ],
+        notes: [],
+      },
+      {
+        num: 17,
+        name: 'Ciudad Arborada',
+        en: 'Fortree',
+        lead: 'Meloetta + Vanilluxe',
+        matchups: [
+          { title: 'VS. Swellow y Tropius', turns: ['Vanilluxe Ventisca + Meloetta Vozarrón'] },
+          {
+            title: 'VS. Altaria',
+            turns: ['T1: Vanilluxe Ventisca + Meloetta Precisión X', 'T2-3: Vanilluxe Ventisca + Meloetta Vozarrón'],
+          },
+          {
+            title: 'VS. Dragonite',
+            turns: [
+              'T1: Vanilluxe Rayo Hielo (Dragonite) + Meloetta Vozarrón',
+              'T2: Vanilluxe Especial X + Meloetta Vozarrón',
+              'T3: Vanilluxe Rayo Hielo + Meloetta Vozarrón',
+            ],
+          },
+          {
+            title: 'VS. Masquerain',
+            turns: [
+              'T1: Vanilluxe Ventisca + Meloetta Vozarrón',
+              'T2: Vanilluxe Especial X + Meloetta Vozarrón',
+              'T3: Vanilluxe Ventisca + Meloetta Vozarrón (Nota T2-3: Especial X siempre que Skarmory no esté en el campo)',
+            ],
+          },
+          {
+            title: 'VS. Skarmory',
+            turns: [
+              'T1: Vanilluxe Ventisca + Meloetta Vozarrón',
+              'T2: Meloetta Precisión X + Vanilluxe Ventisca',
+              'T3: Vanilluxe Ventisca + Meloetta Vozarrón',
+            ],
+          },
+        ],
+        notes: ['Curar en Ciudad Férrica'],
+      },
+      {
+        num: 18,
+        name: 'Ciudad Férrica',
+        en: 'Rustboro',
+        lead: 'Blastoise + Weezing',
+        matchups: [
+          { title: 'Por defecto', turns: ['Blastoise Salpicar + Weezing Buena Baza'] },
+        ],
+        notes: ['Gafas Elegid a Blastoise'],
+      },
+      {
+        num: 19,
+        name: 'Pueblo Lavacalda',
+        en: 'Lavaridge',
+        lead: 'Blastoise + Meloetta',
+        matchups: [
+          {
+            title: 'VS. Arcanine',
+            turns: ['T1: Meloetta Especial X + Blastoise Salpicar', 'T2-3: Blastoise Salpicar + Meloetta Refuerzo'],
+          },
+          { title: 'VS. Houndoom', turns: ['Blastoise Salpicar + Meloetta Vozarrón'] },
+          { title: 'VS. Typhlosion o Charizard', turns: ['Blastoise Salpicar + Meloetta Refuerzo'] },
+        ],
+        notes: ['Pañuelo Elegido a Blastoise'],
+      },
+      {
+        num: 20,
+        name: 'Ciudad Petalia',
+        en: 'Petalburg',
+        lead: 'Blastoise + Weezing (Atrás: Typhlosion y Meloetta)',
+        matchups: [
+          {
+            title: 'Por defecto',
+            turns: ['T1: Blastoise Salpicar + Weezing Explosión', 'T2-3: Meloetta Vozarrón + Typhlosion Estallido'],
+          },
+          {
+            title: 'VS. Spinda',
+            turns: [
+              'T1: Weezing Explosión + Blastoise Salpicar',
+              'T2: Meloetta Psicocarga (Chansey) + Typhlosion Estallido',
+              'T3: Meloetta Velocidad X + Typhlosion Estallido',
+            ],
+          },
+          {
+            title: 'VS. Kecleon',
+            turns: [
+              'T1: Weezing Especial X + Blastoise Salpicar',
+              'T2: Weezing Explosión + Blastoise Salpicar',
+              'T3: Meloetta Psicocarga (Blissey) + Typhlosion Estallido',
+            ],
+          },
+        ],
+        notes: ['Pañuelo Elegido a Typhlosion'],
+      },
+      {
+        num: 21,
+        name: 'Ciudad Malvalona',
+        en: 'Mauville',
+        lead: 'Typhlosion + Meloetta',
+        matchups: [
+          { title: 'Por defecto', turns: ['T1-3: Typhlosion Estallido + Meloetta Vozarrón'] },
+        ],
+        notes: ['Pañuelo Elegido a Meloetta'],
+      },
+      {
+        num: 22,
+        name: 'Pueblo Azuliza',
+        en: 'Dewford',
+        lead: 'Typhlosion + Meloetta',
+        matchups: [
+          { title: 'Por defecto', turns: ['T1-3: Typhlosion Estallido + Meloetta Vozarrón'] },
+          {
+            title: 'VS. Hitmontop y Staraptor',
+            turns: ['T1: Typhlosion Especial X + Meloetta Vozarrón', 'T2-3: Typhlosion Estallido + Meloetta Vozarrón'],
+          },
+        ],
+        notes: ['Gafas Elegid a Meloetta', 'Curar en ciudad portuaria de Hoenn'],
+      },
+      {
+        num: 23,
+        name: 'Ciudad Loza',
+        en: 'Mistralton',
+        lead: 'Blastoise + Vanilluxe',
+        matchups: [
+          { title: 'Por defecto', turns: ['T1-3: Vanilluxe Ventisca + Blastoise Salpicar'] },
+          {
+            title: 'VS. Unfezant',
+            turns: [
+              'T1: Vanilluxe Ventisca + cambiar a Weezing',
+              'T2: Weezing Especial X + Vanilluxe Ventisca',
+              'T3: Vanilluxe Ventisca',
+            ],
+          },
+        ],
+        notes: ['Capa Furtiva a Blastoise'],
+      },
+      {
+        num: 24,
+        name: 'Ciudad Fayenza',
+        en: 'Driftveil',
+        lead: 'Blastoise + Weezing',
+        matchups: [
+          {
+            title: 'Por defecto',
+            turns: ['T1: Weezing Especial X + Blastoise Salpicar', 'T2-3: Weezing Buena Baza + Blastoise Salpicar'],
+          },
+        ],
+        notes: ['Gafas Elegid a Typhlosion'],
+      },
+      {
+        num: 25,
+        name: 'Ciudad Teja',
+        en: 'Icirrus',
+        badge: 'Curar con poción si es necesario',
+        lead: 'Typhlosion + Meloetta',
+        matchups: [
+          {
+            title: 'Por defecto',
+            turns: ['T1: Meloetta Precisión X + Typhlosion Estallido', 'T2-3: Meloetta Vozarrón + Typhlosion Estallido'],
+          },
+          {
+            title: 'VS. Beartic',
+            turns: [
+              'T1: Meloetta Vozarrón + Typhlosion Estallido',
+              'T2: Meloetta Precisión X + Typhlosion Estallido',
+              'T3: Meloetta Vozarrón + Typhlosion Estallido',
+            ],
+          },
+        ],
+        notes: [],
+      },
+      {
+        num: 26,
+        name: 'Ciudad Mayólica',
+        en: 'Nimbasa',
+        badge: 'Curar con poción si es necesario',
+        lead: 'Meloetta + Typhlosion',
+        matchups: [
+          {
+            title: 'VS. Stunfisk',
+            turns: ['T1: Typhlosion Especial X + Meloetta Vozarrón', 'T2-3: Meloetta Vozarrón + Typhlosion Calcinación'],
+          },
+          { title: 'VS. Manectric', turns: ['T1-3: Meloetta Vozarrón + Typhlosion Rapidez'] },
+          {
+            title: 'VS. Milotic',
+            turns: ['T1: Typhlosion Especial X + Meloetta Vozarrón', 'T2-3: Meloetta Vozarrón + Typhlosion Rapidez'],
+          },
+          { title: 'VS. Emolga', turns: ['T1-3: Meloetta Vozarrón + Typhlosion Calcinación'] },
+          {
+            title: 'VS. Luxray',
+            turns: ['T1: Typhlosion Especial X + Meloetta Vozarrón', 'T2-3: Meloetta Vozarrón + Typhlosion Rapidez'],
+          },
+        ],
+        notes: ['Casco Dentado a Blastoise'],
+      },
+      {
+        num: 27,
+        name: 'Ciudad Caolín',
+        en: 'Opelucid',
+        lead: 'Weezing + Typhlosion (Atrás: Meloetta, Vanilluxe y Blastoise)',
+        matchups: [
+          {
+            title: 'VS. Hydreigon',
+            turns: [
+              'T1: Weezing Especial X + Typhlosion Estallido',
+              'T2: Typhlosion Estallido + cambiar a Blastoise',
+              'T3: Typhlosion Estallido',
+            ],
+          },
+          {
+            title: 'VS. Hydreigon (si falla Llamarada)',
+            turns: [
+              'T1: Weezing Especial X + Typhlosion Estallido',
+              'T2: Weezing Buena Baza + Typhlosion Estallido',
+              'T3: Poción Máxima + Typhlosion Estallido (Si Weezing retrocede, usar Poción Máxima en Typhlosion y continuar con Estallido)',
+            ],
+          },
+          {
+            title: 'VS. Aggron',
+            turns: ['T1: Weezing Especial X + Typhlosion Estallido', 'T2-3: Weezing Buena Baza + Typhlosion Estallido'],
+          },
+          {
+            title: 'VS. Dragonite',
+            turns: [
+              'T1: Typhlosion Estallido + Weezing Explosión',
+              'T2-3: Meloetta Vozarrón + Vanilluxe Ventisca',
+            ],
+          },
+          {
+            title: 'VS. Druddigon',
+            turns: [
+              'T1: Typhlosion Estallido + Weezing Explosión',
+              'T2-3: Meloetta Vozarrón + Vanilluxe Ventisca',
+            ],
+          },
+          {
+            title: 'VS. Serperior',
+            turns: [
+              'T1: Typhlosion Estallido + Weezing Explosión',
+              'T2-3: Vanilluxe Ventisca + Meloetta Vozarrón',
+            ],
+          },
+        ],
+        notes: ['Curar', 'Pañuelo Elegido a Typhlosion y Blastoise'],
+      },
+      {
+        num: 28,
+        name: 'Ciudad Porcelana',
+        en: 'Castelia',
+        badge: 'Curar con poción si es necesario',
+        lead: 'Blastoise + Typhlosion',
+        matchups: [
+          {
+            title: 'Por defecto',
+            turns: ['T1-3: Blastoise Salpicar + Typhlosion Estallido'],
+          },
+        ],
+        notes: ['Gafas Elegidas a Typhlosion'],
+      },
+      {
+        num: 29,
+        name: 'Ciudad Gres - Fuego',
+        en: 'Striaton Fire',
+        lead: 'Blastoise + Meloetta',
+        matchups: [
+          {
+            title: 'Estrategia general',
+            turns: ['Blastoise Salpicar + Meloetta Refuerzo'],
+          },
+          {
+            title: 'VS. Ninetales',
+            turns: ['Blastoise Salpicar + Meloetta Vozarrón'],
+          },
+        ],
+        notes: [],
+      },
+      {
+        num: 30,
+        name: 'Ciudad Gres - Planta',
+        en: 'Striaton Grass',
+        lead: 'Meloetta + Typhlosion',
+        matchups: [
+          {
+            title: 'Estrategia general',
+            turns: ['Meloetta Vozarrón + Typhlosion Calcinación'],
+          },
+        ],
+        notes: [],
+      },
+      {
+        num: 31,
+        name: 'Ciudad Gres - Agua',
+        en: 'Striaton Water',
+        lead: 'Meloetta + Typhlosion',
+        matchups: [
+          {
+            title: 'Estrategia general',
+            turns: ['Meloetta Vozarrón + Typhlosion Estallido'],
+          },
+          {
+            title: 'VS. Politoed',
+            turns: [
+              'T1-3: Meloetta Vozarrón + Typhlosion Refuerzo (Hidrobomba falla contra Typhlosion)',
+              'T2: Meloetta Vozarrón + cambiar a Weezing',
+              'T3: Meloetta Vozarrón + Weezing Buena Baza',
+            ],
+            warning: 'Si Typhlosion muere, cambiar a Vanilluxe y usar Vozarrón.',
+          },
+        ],
+        notes: [],
+      },
+    ];
 
-Facing furret and Mr mime:
-Switch to Meloetta + Dark Pulse Mr mime 
-Hyper Voice + Dark Pulse 
+    // Diccionario de resaltado de colores por tipo de movimiento / acción
+    const TOKEN_STYLES = [
+      // Agua (azul)
+      { regex: /\b(Salpicar|Danza Lluvia|Hidrobomba)\b/g, cls: 'bg-blue-500/20 text-blue-300 border border-blue-500/30' },
+      // Fuego (rojo)
+      { regex: /\b(Estallido|Calcinación)\b/g, cls: 'bg-red-500/20 text-red-300 border border-red-500/30' },
+      // Hielo (celeste)
+      { regex: /\b(Ventisca|Rayo Hielo)\b/g, cls: 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' },
+      // Siniestro (morado)
+      { regex: /\b(Buena Baza|Pulso Umbrío)\b/g, cls: 'bg-purple-500/20 text-purple-300 border border-purple-500/30' },
+      // Psíquico (rosa)
+      { regex: /\b(Psicocarga)\b/g, cls: 'bg-pink-500/20 text-pink-300 border border-pink-500/30' },
+      // Bicho (verde lima)
+      { regex: /\b(Ida y Vuelta)\b/g, cls: 'bg-lime-500/20 text-lime-300 border border-lime-500/30' },
+      // Cambios / Objetos (amarillo/dorado)
+      { regex: /\b(Especial X|Velocidad X|Precisión X|Poción Máxima|cambiar a [A-Za-zÀ-ÿ]+|Cambiar a [A-Za-zÀ-ÿ]+|Gafas Elegidas|Gafas Elegid|Pañuelo Elegido|Cinta Elegida|Tabla Oscura|Capa Furtiva|Casco Dentado|Baya Zanama)\b/g, cls: 'bg-amber-500/20 text-amber-300 border border-amber-500/30' },
+      // Normal / Soporte (gris)
+      { regex: /\b(Vozarrón|Explosión|Rapidez|Refuerzo|Sorpresa|Movimiento en área)\b/g, cls: 'bg-slate-600/30 text-slate-200 border border-slate-500/40' },
+    ];
 
-◆  Choice Band to Weezing
-GYM #3 CELADON
-Leading Weezing + Blastoise
-Turn 1: Explosion + Water Spout
-Turn 2-3: Hyper Voice + Eruption
-VS. Victreebel
-Turn 1: Explosion + Water Spout
-Turn 2-3: Psyshock (Blissey) + Eruption
-VS. Vileplume
-Turn 1: Explosion + Water Spout
-Turn 2-3: Psyshock (shiftry) + Eruption
-GYM #4 FUSCHIA
-Leading Typhlosion (first slot )+ Meloetta
-VS. Weezing & Nidoqueen
-Turn 1: Eruption + X. Speed
-Turn 2 Eruption + U-turn (gengar)
-Turn 3 Blizzard
-VS. Weezing & Zoroark
-Turn 1: Eruption + X. Speed
-Turn 2: Eruption + Hyper Voice
-Turn 3 X. Special + Spread Move
-VS. Beedrill
-Eruption + Psyshock (Beedrill, Swalot)
-VS. Tentacruel.
-Eruption + Psyshock (Tentacruel, Magmortor)
-VS. ariados
-Eruption + Psyshock (Ariados, Muk)
-◆  Choice Scarf to Meloetta
-GYM #5 VERM
-Leading Meloetta & Typhlosion
-VS. Jolteon dodrio
-Turn 1: X. Special Hyper Voice
-Turn 2-3 Hyper Voice Incinerate
-VS. Manectric electrode
-Turn 1: X. Special Hyper Voice
-Turn 2-3 Hyper Voice + Incinerate
-VS. Pika leads
-Turn 1: X. Special + Hyper Voice
-Turn 2-3 Hyper Voice + Incinerate
-VS. Tangrowth
-Turn 1: X. Special Hyper Voice
-Turn 2-3 Swift + Hyper Voice
-VS. Raichu Politoed
-Turn 1: Hyper Voice X. Special
-Turn 2-3 Hyper Voice + swift
-◆  Heal Olivine
-◆  Choice Specs to Meloetta
-GYM #6 OLIVINE
-Leading Typhlosion & Weezing
-Eruption + Assurance
-VS. Metagross:
-Turn 1: Eruption + X. Special
-Turn 2-3: Eruption + Assurance
-GYM #7 AZALEA
-Blastoise & Weezing
-Water Spout + Assurance
-VS. scyther
-Water Spout + Incinerate
-GYM #8 CIANWOOD
-Leading Blastoise & Meloetta
-VS. Poliwrath
-Turn 1: Psyshock Poliwrath + Water Spout
-Turn 2 X. Special + Water Spout
-Turn 3 Psyshock + Water Spout
-VS. Hitmonchan
-Turn 1: X. Special + Water Spout
-Turn 2-3 Psyshock (Poliwrath) + Water Spout
-VS. Beloom
-Turn 1: X. Special + Water Spout
-Turn 2-3 Psyshock (Poliwrath ) + Water Spout
-VS. Machamp
-Turn 1: X. Special + Water Spout
-Turn 2-3 Psyshock (Poliwrath , Donphan ) + Water Spout
-VS. Granbull
-Turn 1 X. Special + Hyper Voice
-Turn 2-3 Hyper Voice + Helping Hand
-GYM #9 GOLDENROD
-Leading Typhlosion + meloetta
-Eruption + Hyper Voice
-VS. Cinccino
-Turn 1: Eruption + u- turn (Weezing )
-Turn 2-3: Eruption + Assurance
-GYM #10 BLACKTHORN
-Leading Blastoise & Weezing
-Turn 1: Water Spout + Explosion
-Turn 2-3: Hyper Voice + Blizzard
-VS. Blastoise
-Turn 1 Explosion + fake out
-Turn 2-3: Hyper Voice +Blizzard
-◆  Heal At Mahogany
-◆  Choice Scarf to Weezing
-GYM #11 MAHOGANY
-Leading Typhlosion & Weezing
-VS. Froslass
-Turn 1: Eruption + Assurance (froslass)
-Turn 2 X. Special + Eruption
-Turn 3 Assurance + Eruption
-VS. mamoswine:
-Eruption + Incinerate
-VS. glalie
-Turn 1: X. Special + Eruption
-Turn 2-3 Assurance( weavile , tentacruel) + Eruption
-VS. walrein
-Turn 1: X. Special + Eruption
-Turn 2-3 Assurance + Eruption
-VS. articuno
-Assurance + Eruption
-◆  Choice Scarf to Blastoise
-GYM #12 VIOLET
-Leading Vanilluxe + Blastoise
+    function formatTurnText(text) {
+      let result = text;
+      // Resaltar T1, T2, T3...
+      result = result.replace(/\b(T\d+(?:-\d+)?|Siguiente turno):/g, '<span class="text-slate-400 font-bold mr-1">$1:</span>');
 
-Vs. Skarmory 
-Blizzard + Water Spout
+      // Aplicar estilos a movimientos/objetos usando marcadores temporales para evitar colisiones
+      const placeholders = [];
+      TOKEN_STYLES.forEach(({ regex, cls }) => {
+        result = result.replace(regex, (match) => {
+          const id = `__TOK_${placeholders.length}__`;
+          placeholders.push(`<span class="inline-flex items-center px-1.5 py-0.5 rounded-md font-semibold text-xs leading-tight ${cls}">${match}</span>`);
+          return id;
+        });
+      });
 
-VS. articuno 
-Turn 1: water spout + Blizzard 
-Turn 2: x speed  + blizzard 
-Turn 3: water spout + blizzard 
+      placeholders.forEach((html, i) => {
+        result = result.replace(`__TOK_${i}__`, html);
+      });
 
-VS. Staraptor
-Turn 1: x speed + Blizzard 
-Turn 2: water spout + blizzard 
-VS. Zapdos
-Water Spout + Hyper Voice
-VS. Pidgeot
-Turn 1: x speed + Blizzard 
-Turn 2: water spout + blizzard 
-GYM #13 VEILSTONE
-Leading Typhlosion & Meloetta
-Eruption + Helping Hand
-VS. Mienshao
-Turn 1: Eruption + switch to Vanilluxe
-Turn 2-3: Eruption + Hyper Voice
-VS. infernape
-Eruption + Psyshock (infernape, Dragonite )
-◆  Choice Band to Weezing
-GYM #14 OREBURGH
-Leading Blastoise & Weezing
-Assurance + Water Spout
-VS. Probopass
-Turn 1 Water Spout + switch to Vanilluxe
-Turn 2-3 Water Spout + Blizzard
-VS. tyranitar & Excadrill
-Turn 1: X. Special + Water Spout
-Turn 2-3: Assurance + Water Spout
-◆  Leppa Blastoise if needed
-GYM #15 SUNYSHORE
-Leading Blastoise & Meloetta
-Water Spout + Hyper Voice
-VS. Jolteon
-Water Spout + Helping Hand
-VS. Lanturn
-Turn 1: X. Special + Hyper Voice
-Turn 2: Water Spout + Hyper Voice
-Turn 3 X. Speed (Meloetta) + Hyper Voice
-GYM #16 PASTORIA
-Leading Weezing & Blastoise
-In the back Typhlosion & Meloetta
-VS. Politoed
-Turn 1: Fake out (any) + Explosion
-Turn 2-3 Blizzard  + Eruption
+      return result;
+    }
 
-VS. Sharpedo
-Turn 1: fake out (Sharpedo) + Explosion
-Turn 2: X. Special + Hyper Voice
-Turn 3: Helping Hand + Hyper Voice
-VS.  Gyarados
-Turn 1: Fake out (any) + Explosion
-Turn 2-3 Hyper Voice + Eruption
-VS. Pelipper
-Turn 1: fake out (Poliwrath) + Explosion
-Turn 2-3: Incinerate + Hyper Voice
-GYM #17 FORTREE
-Leading Meloetta & Vanilluxe
-VS. swellow & Tropius
-Blizzard & Hyper Voice
-VS. Altaria
-Turn 1: Blizzard + x accuracy
-Turn 2-3 Blizzard + Hyper Voice
-VS. dragonite
-Turn 1: ice beam (dragonite) + Hyper Voice
-Turn 2: X. Special + Hyper Voice
-Turn 3 ice beam + Hyper Voice
-VS. masquerain
-Turn 1: Blizzard + Hyper Voice
-Turn 2 X. Special + Hyper Voice
-Blizzard + Hyper Voice
-Notes for t2-3: x special whenever skarmory is not on the field 
-VS. skarmory
-Turn 1: Blizzard + Hyper Voice
-Turn 2 x acc + Blizzard
-Turn 3 Blizzard + Hyper Voice
-◆  Heal Rustboro
-GYM #18 RUSTBORO
-Leading Blastoise & Weezing
-Water Spout + Assurance
-◆  Choice Specs to Blastoise
-GYM #19 LAVARIDGE
-Leading Blastoise & Meloetta
-VS. arcanine:
-Turn 1: X. Special + Water Spout
-Turn 2-3 Water Spout + Helping Hand
-VS. houndoom
-Water Spout + Hyper Voice
-VS. Typhlosion or Charizard
-Water Spout + Helping Hand
-◆  Choice Scarf to Blastoise
-GYM #20 PETALBURG
-Leading Blastoise & Weezing
-Typhlosion & Meloetta in the back
-Turn 1: Water Spout + Explosion
-Turn 2-3: Hyper Voice + Eruption
-VS. spinda
-Turn 1: Explosion + Water Spout
-Turn 2: Psyshock (Chansey) + Eruption
-Turn 3: X. Speed + Eruption
-VS. Kecleon
-Turn 1: X. Special + Water Spout
-Turn 2: Explosion + Water Spout
-Turn 3: Psyshock (Blissey ) + Eruption
-◆  Choice Scarf to Typhlosion
-GYM #21 MAUVILLE
-Leading Typhlosion & Meloetta
-Turn 1-3: Eruption + Hyper voice
-◆  Choice Scarf to Meloetta
-GYM #22 DEWFORD
-Leading Typhlosion & Meloetta
-Turn 1-3: Eruption + Hyper Voice
-VS. hitmontop & staraptor
-Turn 1: X. Special + Hyper Voice
-Turn 2-3: Eruption + Hyper Voice
-◆  Choice Specs to Meloetta
-◆  Heal Port city hoenn
-GYM #23 MISTRALTON
-Leading Blastoise & Vanilluxe
-Turn 1-3: Blizzard + Water Spout
-VS. unfezant
-Turn 1: Blizzard + switch to Weezing
-Turn 2: Blizzard + X. Special
-Turn 3: Blizzard
-◆  Cloak to Blastoise
-GYM #24 DRIFTVEIL
-Leading Blastoise & Weezing
-Turn 1: X. Special + Water Spout
-Turn 2-3: Assurance + Water Spout
-◆  Choice Specs Typhlosion
-GYM #25 ICIRRUS - POTION HEAL IF NEEDED
-Leading Typhlosion + Meloetta
-Turn 1: X acc + Eruption
-Turn 2-3: Hyper Voice + Eruption
-VS. Beartic
-Turn 1: Hyper Voice + Eruption
-Turn 2: x acc + Eruption
-Turn 3: Hyper Voice + Eruption
-GYM #26 NIMBASA - POTION HEAL IF NEEDED 
-Leading Meloetta & Typhlosion
-VS. stunfisk
-Turn 1: X. Special +Hyper Voice 
-Turn 2-3: Hyper Voice + Incinerate
-VS. Manetric
-Turn 1-3: Hyper Voice + swift
-VS. milotic
-Turn 1: X. Special + Hyper Voice
-Turn 2-3: Hyper Voice + swift
-VS. emolga
-Turn 1-3: Hyper Voice + Incinerate
-VS. Luxray
-Turn 1: X. Special + Hyper Voice
-Turn 2-3: Hyper Voice + swift
-◆  Rocky helmet to Blastoise
-GYM #27 OPLECUID
-Leading Weezing & Typhlosion
-Meloetta & Vanilluxe & Blastoise in the back
-VS. Hydreigon
-Turn 1: X. Special + Eruption
-Turn 2: Eruption + switch to Blastoise
-Turn 3: Eruption
-VS. Hydreigon Fire Blast Missed 
-Turn 1: X. Special + Eruption
-Turn 2: Assurance  + Eruption
-Turn 3: max potion +Eruption
-If weezing flinched max potion Typholsion and continue eruption 
-VS. Aggron
-Turn 1: X. Special + Eruption
-Turn 2-3: Assurance + Eruption
-VS. dragonite
-Turn 1: Eruption + Explosion
-Turn 2-3: Hyper Voice + Blizzard
-VS. druddgion
-Turn 1: Eruption + Explosion
-Turn 2-3: Hyper Voice + Blizzard
-VS. serperior
-Turn 1: Eruption + Explosion
-Turn 2-3: Blizzard + Hyper Voice
-◆  Heal
-◆  Choice Scarf to Typhlosion & Blastoise 
-GYM #28 CASTELIA HEAL WITH POTION IF NEEDED
-Leading Blastoise & Typhlosion
-Turn 1-3: Water Spout + Eruption
-◆  Choice Specs to Typhlosion
-GYM #29 STRIATION FIRE
-Blastoise & Meloetta
-Water Spout + Helping Hand
-VS. Ninetales
-Water Spout + Hyper Voice
-GYM #30 STRIATION GRASS
-Leading Meloetta & Typhlosion
-Hyper Voice + Incinerate
-GYM # 31 STRIATION WATER
-Leading Meloetta & Typhlosion
-Hyper Voice + Eruption
-VS. Politoed
-Turn 1-3: Hyper Voice + helping hand (hydro pump misses Typhlosion)
-Turn 2: Hyper voice + switch to weezing 
-Turn 3: hyper voice + assurance 
-If typhlosion dies switch  Vaniluxe and hyper voice 
-</script>
+    // Formatear la sección "INICIO" con sprites de Pokémon Showdown
+    function formatLeadWithSprites(leadText) {
+      const pokemonList = ['Weezing', 'Blastoise', 'Typhlosion', 'Meloetta', 'Vanilluxe'];
+      const regex = new RegExp(`\\b(${pokemonList.join('|')})\\b`, 'g');
+      return leadText.replace(regex, (name) => {
+        const spriteName = name.toLowerCase();
+        return `<img src="https://play.pokemonshowdown.com/sprites/dex/${spriteName}.png" alt="${name}" title="${name}" class="w-16 h-16 object-contain inline-block align-middle drop-shadow-md" onerror="this.style.display='none'" />`;
+      });
+    }
 
-<script>
-const mons="arcanine charizard vanilluxe blastoise typhlosion alakazam slowking snorlax metagross lapras furret sandslash mrmime meloetta weezing victreebel vileplume blissey shiftry nidoqueen zoroark gengar beedrill swalot tentacruel magmortar ariados muk jolteon dodrio manectric electrode pikachu tangrowth raichu politoed poliwrath hitmonchan breloom machamp granbull donphan cinccino froslass mamoswine glalie walrein articuno weavile skarmory staraptor zapdos pidgeot mienshao infernape dragonite probopass tyranitar excadrill lanturn sharpedo gyarados pelipper swellow tropius altaria masquerain houndoom spinda kecleon chansey hitmontop unfezant beartic stunfisk milotic emolga luxray hydreigon aggron druddigon serperior ninetales scyther".split(" ");
-const alias={"sand slash":"sandslash","mr mime":"mrmime","pika":"pikachu","beloom":"breloom","manetric":"manectric","magmortor":"magmortar","druddgion":"druddigon","vaniluxe":"vanilluxe","typholsion":"typhlosion"};
-const keys=[...mons,...Object.keys(alias)].sort((a,b)=>b.length-a.length);
-const re=new RegExp("\\b("+keys.join("|")+")\\b","gi");
-const U="https://play.pokemonshowdown.com/sprites/";
-const found=(s)=>{const o=[];for(const m of s.matchAll(re)){const k=m[1].toLowerCase(),id=alias[k]||k;if(!o.includes(id))o.push(id)}return o};
-const img=(id)=>`<img alt="${id}" title="${id}" src="${U}ani/${id}.gif" onerror="this.onerror=function(){this.style.display='none'};this.src='${U}gen5/${id}.png'">`;
-const nm=(s)=>s.replace(re,m=>{const k=m.toLowerCase(),id=alias[k]||k;return id==="mrmime"?"Mr. Mime":id[0].toUpperCase()+id.slice(1)});
-const full={"notes for t2-3: x special whenever skarmory is not on the field":"Notas para T2-3: Especial X siempre que Skarmory no esté en el campo","if weezing flinched max potion typholsion and continue eruption":"Si Weezing retrocedió: Poción Máxima a Typhlosion y sigue con Estallido","if typhlosion dies switch vaniluxe and hyper voice":"Si Typhlosion cae: cambia a Vanilluxe y usa Vozarrón"};
-const cs=(es)=>(m)=>m===m.toUpperCase()?es.toUpperCase():es;
-const CITY=[["cinnabar","Isla Canela"],["saffron","Ciudad Azafrán"],["celadon","Ciudad Azulona"],["fuschia|fuchsia","Ciudad Fucsia"],["verm","Ciudad Carmín"],["olivine","Ciudad Olivo"],["azalea","Pueblo Azalea"],["cianwood","Ciudad Orquídea"],["goldenrod","Ciudad Trigal"],["blackthorn","Ciudad Endrino"],["mahogany","Pueblo Caoba"],["violet","Ciudad Malva"],["veilstone","Ciudad Rocavelo"],["oreburgh","Ciudad Pirita"],["sunyshore","Ciudad Marina"],["pastoria","Ciudad Pradera"],["fortree","Ciudad Arborada"],["rustboro","Ciudad Férrica"],["lavaridge","Pueblo Lavacalda"],["petalburg","Ciudad Petalia"],["mauville","Ciudad Malvalona"],["dewford","Pueblo Azuliza"],["mistralton","Ciudad Loza"],["driftveil","Ciudad Fayenza"],["icirrus","Ciudad Teja"],["nimbasa","Ciudad Mayólica"],["oplecuid|opelucid","Ciudad Caolín"],["castelia","Ciudad Porcelana"],["port city hoenn","Ciudad Portual"]].map(([a,b])=>[new RegExp("\\b("+a+")\\b"),cs(b)]);
-CITY.push([/striation (fire|grass|water)/,(m,k)=>{const r="Ciudad Gres ("+{fire:"Fuego",grass:"Planta",water:"Agua"}[k.toLowerCase()]+")";return m===m.toUpperCase()?r.toUpperCase():r}]);
-const R=[...CITY,[/^heal(?: at)? ?(.*)$/,(m,r)=>r?"Curar en "+r:"Curar"],[/^gym\s*#\s*/,"GIMNASIO #"],[/(?:- )?(?:potion heal if needed|heal with potion if needed)/,"- curar con Poción si hace falta"],[/rain dance/,"Danza Lluvia"],[/water spout/,"Salpicar"],[/dark pulse/,"Pulso Umbrío"],[/hyper voice/,"Vozarrón"],[/helping hand/,"Refuerzo"],[/fire blast/,"Llamarada"],[/hydro pump/,"Hidrobomba"],[/ice beam/,"Rayo Hielo"],[/fake out/,"Sorpresa"],[/u-?\s?turn/,"Ida y Vuelta"],[/psyshock/,"Psicocarga"],[/incinerate/,"Calcinación"],[/assurance/,"Buena Baza"],[/blizzard/,"Ventisca"],[/eruption/,"Estallido"],[/explosion/,"Explosión"],[/\bswift\b/,"Meteoros"],[/\bx\.? ?special/,"Especial X"],[/\bx\.? ?speed/,"Velocidad X"],[/\bx\.? ?acc(uracy)?/,"Precisión X"],[/max potion/,"Poción Máxima"],[/potion/,"Poción"],[/choice specs/,"Gafas Elección"],[/choice band/,"Cinta Elección"],[/choice scarf/,"Pañuelo Elección"],[/leppa/,"Baya Zanama"],[/rocky helmet/,"Casco Dentado"],[/cloak/,"Capa"],[/^in the back\s+/,"Atrás: "],[/in the back/,"atrás"],[/switch to/,"cambia a"],[/\bfacing\b/,"Contra"],[/\bleading\b/,"Al frente:"],[/first slot/,"primer lugar"],[/\bmissed\b/,"falló"],[/\bmisses\b/,"falla a"],[/\bflinched\b/,"retrocedió"],[/spread move/,"ataque de área"],[/\(any\)/,"(cualquiera)"],[/\bif needed/,"si hace falta"],[/ to /," a "],[/\bor\b/,"o"],[/\band\b/,"y"],[/&/,"y"],[/^turn /,"Turno "]];
-const T=(s)=>{const k=s.toLowerCase().replace(/\s+/g," ").trim();if(full[k])return full[k];let t=nm(s);for(const[a,b]of R)t=t.replace(new RegExp(a.source,"gi"),b);t=t.replace(/(Gafas Elección|Cinta Elección|Pañuelo Elección|Casco Dentado|Capa|Baya Zanama) (?!a )/g,"$1 a ").replace(/\s+/g," ").trim();if(/^(Gafas|Cinta|Pañuelo|Casco|Capa|Baya)/.test(t))t="Dar "+t;return t[0].toUpperCase()+t.slice(1)};
-const MV=[["Danza Lluvia","water"],["Salpicar","water"],["Buena Baza","dark"],["Ventisca","ice"],["Estallido","fire"],["Explosión","normal"],["Pulso Umbrío","dark"],["Vozarrón","normal"],["Refuerzo","normal"],["Llamarada","fire"],["Hidrobomba","water"],["Rayo Hielo","ice"],["Sorpresa","normal"],["Ida y Vuelta","bug"],["Psicocarga","psychic"],["Calcinación","fire"],["Meteoros","normal"],["Poción Máxima","item"],["Poción","item"],["Especial X","item"],["Velocidad X","item"],["Precisión X","item"]];
-const MVt=Object.fromEntries(MV);
-const MVre=new RegExp("(?<![\\p{L}])("+MV.map(m=>m[0]).sort((a,b)=>b.length-a.length).join("|")+")(?![\\p{L}])","gu");
-const paint=(h)=>h.replace(MVre,(m)=>`<span class="mv t-${MVt[m]}">${m}</span>`);
-const esc=(s)=>paint(T(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"));
+    // Formatear los títulos "VS." con sprites de Pokémon Showdown
+    const VS_POKEMON_SPRITES = {
+      'Arcanine': 'arcanine',
+      'Charizard': 'charizard',
+      'Alakazam': 'alakazam',
+      'Slowking': 'slowking',
+      'Snorlax': 'snorlax',
+      'Metagross': 'metagross',
+      'Lapras': 'lapras',
+      'Furret': 'furret',
+      'Sandslash': 'sandslash',
+      'Mr. Mime': 'mrmime',
+      'Victreebel': 'victreebel',
+      'Vileplume': 'vileplume',
+      'Weezing': 'weezing',
+      'Weezging': 'weezing',
+      'Nidoqueen': 'nidoqueen',
+      'Zoroark': 'zoroark',
+      'Beedrill': 'beedrill',
+      'Tentacruel': 'tentacruel',
+      'Ariados': 'ariados',
+      'Jolteon': 'jolteon',
+      'Dodrio': 'dodrio',
+      'Manectric': 'manectric',
+      'Electrode': 'electrode',
+      'Pikachu': 'pikachu',
+      'Tangrowth': 'tangrowth',
+      'Raichu': 'raichu',
+      'Politoed': 'politoed',
+      'Scyther': 'scyther',
+      'Poliwrath': 'poliwrath',
+      'Hitmonchan': 'hitmonchan',
+      'Breloom': 'breloom',
+      'Machamp': 'machamp',
+      'Granbull': 'granbull',
+      'Cinccino': 'cinccino',
+      'Blastoise': 'blastoise',
+      'Froslass': 'froslass',
+      'Mamoswine': 'mamoswine',
+      'Glalie': 'glalie',
+      'Walrein': 'walrein',
+      'Articuno': 'articuno',
+      'Skarmory': 'skarmory',
+      'Staraptor': 'staraptor',
+      'Zapdos': 'zapdos',
+      'Pidgeot': 'pidgeot',
+      'Mienshao': 'mienshao',
+      'Infernape': 'infernape',
+      'Probopass': 'probopass',
+      'Tyranitar': 'tyranitar',
+      'Excadrill': 'excadrill',
+      'Lanturn': 'lanturn',
+      'Sharpedo': 'sharpedo',
+      'Gyarados': 'gyarados',
+      'Pelipper': 'pelipper',
+      'Swellow': 'swellow',
+      'Tropius': 'tropius',
+      'Altaria': 'altaria',
+      'Dragonite': 'dragonite',
+      'Masquerain': 'masquerain',
+      'Houndoom': 'houndoom',
+      'Typhlosion': 'typhlosion',
+      'Typhlosiona': 'typhlosion',
+      'Spinda': 'spinda',
+      'Kecleon': 'kecleon',
+      'Hitmontop': 'hitmontop',
+      'Unfezant': 'unfezant',
+      'Beartic': 'beartic',
+      'Stunfisk': 'stunfisk',
+      'Milotic': 'milotic',
+      'Emolga': 'emolga',
+      'Luxray': 'luxray',
+      'Hydreigon': 'hydreigon',
+      'Aggron': 'aggron',
+      'Druddigon': 'druddigon',
+      'Serperior': 'serperior',
+      'Ninetales': 'ninetales',
+      'Meloetta': 'meloetta',
+      'Vanilluxe': 'vanilluxe',
+      'Gengar': 'gengar',
+      'Blissey': 'blissey',
+      'Shiftry': 'shiftry',
+      'Swalot': 'swalot',
+      'Magmortar': 'magmortar',
+      'Muk': 'muk',
+      'Donphan': 'donphan',
+      'Weavile': 'weavile',
+      'Chansey': 'chansey',
+    };
 
-const lines=document.getElementById("src").textContent.split("\n").map(l=>l.trim()).filter(Boolean);
-const gyms=[];let cur=null;const all=[];
-const seen=(ids)=>ids.forEach(i=>all.includes(i)||all.push(i));
+    const ALL_POKEMON_NAMES = Object.keys(VS_POKEMON_SPRITES).sort((a, b) => b.length - a.length);
+    const ALL_POKEMON_REGEX = new RegExp(`\\b(${ALL_POKEMON_NAMES.map((n) => n.replace('.', '\\.')).join('|')})\\b`, 'gi');
+    const SPRITE_LOOKUP_LOWER = Object.fromEntries(
+      Object.entries(VS_POKEMON_SPRITES).map(([k, v]) => [k.toLowerCase(), v])
+    );
 
-for(const l of lines){
-  if(/^GYM\s*#/i.test(l)){cur={id:`gym-${gyms.length+1}`,title:l,body:""};gyms.push(cur);continue}
-  if(!cur)continue;
-  if(l.startsWith("◆"))cur.body+=`<div class="item">★ ${esc(l.replace(/^◆\s*/,""))}</div>`;
-  else if(/^(vs\.?|facing)/i.test(l)){const ids=found(l);seen(ids);cur.body+=`<div class="vs">💥 ${esc(l)} ${ids.map(img).join("")}</div>`}
-  else if(/^leading/i.test(l)||/^in the back/i.test(l)||/^(blastoise|meloetta|typhlosion).*(&|in the back)/i.test(l)){const ids=found(l);seen(ids);cur.body+=`<div class="lead"><span class="lead-sprites">${ids.map(img).join("")}</span><span>${esc(l)}</span></div>`}
-  else if(/^(notes|if )/i.test(l))cur.body+=`<div class="note">💬 ${esc(l)}</div>`;
-  else if(/^turn/i.test(l))cur.body+=`<div class="line turn">${esc(l)}</div>`;
-  else cur.body+=`<div class="line">${esc(l)}</div>`;
-}
+    function replacePokemonWithSprites(text) {
+      return text.replace(ALL_POKEMON_REGEX, (match) => {
+        const sprite = SPRITE_LOOKUP_LOWER[match.toLowerCase()];
+        if (!sprite) return match;
+        return `<img src="https://play.pokemonshowdown.com/sprites/dex/${sprite}.png" alt="${match}" title="${match}" class="w-16 h-16 object-contain inline-block align-middle drop-shadow-md" onerror="this.style.display='none'" />`;
+      });
+    }
 
-document.getElementById("out").innerHTML=gyms.map(g=>`<section class="gym" id="${g.id}"><h2>${esc(g.title)}</h2>${g.body}</section>`).join("");
+    function formatTurnText(text) {
+      let result = text;
+      // Resaltar T1, T2, T3...
+      result = result.replace(/\b(T\d+(?:-\d+)?|Siguiente turno):/g, '<span class="text-slate-400 font-bold mr-1">$1:</span>');
 
-const sprCard=(id)=>`<figure><span class="spr-box">${img(id)}</span><figcaption>${id}</figcaption></figure>`;
-document.getElementById("team").innerHTML=["typhlosion","blastoise","weezing","meloetta","vanilluxe"].map(sprCard).join("");
-const allMons=[...mons,"pikachu"].filter((v,i,a)=>a.indexOf(v)===i).sort();
-document.getElementById("all").innerHTML=allMons.map(sprCard).join("");
-document.getElementById("allCount").textContent=`${allMons.length} Pokémon`;
+      // Aplicar estilos a movimientos/objetos usando marcadores temporales para evitar colisiones
+      const placeholders = [];
+      TOKEN_STYLES.forEach(({ regex, cls }) => {
+        result = result.replace(regex, (match) => {
+          const id = `__TOK_${placeholders.length}__`;
+          const inner = match.toLowerCase().startsWith('cambiar a ')
+            ? `cambiar a ${replacePokemonWithSprites(match.slice(10))}`
+            : match;
+          placeholders.push(`<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md font-semibold text-xs leading-tight ${cls}">${inner}</span>`);
+          return id;
+        });
+      });
 
-const TH=[["comic","💥 Cómic"],["noche","🌙 Noche"],["fuego","🔥 Fuego"],["agua","💧 Agua"],["planta","🌿 Planta"],["electrico","⚡ Eléctrico"],["psiquico","🔮 Psíquico"],["gameboy","🎮 Game Boy"]];
-const tb=document.getElementById("themes");
-const tt=document.getElementById("themeToggle");tt.onclick=()=>tb.classList.toggle("open");
-const setT=(t)=>{tb.classList.remove("open");document.body.dataset.theme=t;[...tb.children].forEach(b=>b.classList.toggle("on",b.dataset.t===t));try{localStorage.setItem("th",t)}catch(e){}};
-TH.forEach(([id,n])=>{const b=document.createElement("button");b.textContent=n;b.dataset.t=id;b.onclick=()=>setT(id);tb.appendChild(b)});
-let saved="comic";try{saved=localStorage.getItem("th")||"comic"}catch(e){}
-setT(TH.some(x=>x[0]===saved)?saved:"comic");
-</script>
-</body></html>
+      // Reemplazar todos los nombres de Pokémon restantes por sus sprites (mismo tamaño w-16 h-16)
+      result = replacePokemonWithSprites(result);
+
+      placeholders.forEach((html, i) => {
+        result = result.replace(`__TOK_${i}__`, html);
+      });
+
+      return result;
+    }
+
+    // Formatear la sección "INICIO" con sprites de Pokémon Showdown
+    function formatLeadWithSprites(leadText) {
+      return replacePokemonWithSprites(leadText);
+    }
+
+    function formatMatchupTitleWithSprites(title) {
+      if (!title.startsWith('VS.')) return title;
+      return replacePokemonWithSprites(title);
+    }
+
+    // Actualizar barra de progreso (si existe)
+    function updateProgress() {
+      const bar = document.getElementById('progressBar');
+      const text = document.getElementById('progressText');
+      if (!bar || !text) return;
+      const total = GYMS_DATA.length;
+      const done = GYMS_DATA.filter((g) => completedGyms[g.num]).length;
+      const pct = Math.round((done / total) * 100);
+      bar.style.width = `${pct}%`;
+      text.textContent = `${done} / ${total} (${pct}%)`;
+    }
+
+    // Estado persistente en localStorage
+    const STORAGE_KEY_ITEMS = 'pokemmo_rerun_items_v1';
+    const STORAGE_KEY_GYMS = 'pokemmo_rerun_gyms_v1';
+    let completedItems = JSON.parse(localStorage.getItem(STORAGE_KEY_ITEMS) || '{}');
+    let completedGyms = JSON.parse(localStorage.getItem(STORAGE_KEY_GYMS) || '{}');
+    let currentFilter = 'all';
+    let allExpanded = true;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(completedItems));
+      localStorage.setItem(STORAGE_KEY_GYMS, JSON.stringify(completedGyms));
+    }
+
+    // Renderizar Checklist de Objetos
+    function renderItems() {
+      const grid = document.getElementById('itemsGrid');
+      const badge = document.getElementById('itemsCountBadge');
+      if (!grid || !badge) return;
+
+      const doneCount = REQUIRED_ITEMS.filter((item) => completedItems[item.id]).length;
+      badge.textContent = `${doneCount} / ${REQUIRED_ITEMS.length} listos`;
+
+      grid.innerHTML = REQUIRED_ITEMS.map((item) => {
+        const checked = !!completedItems[item.id];
+        return `
+          <label class="flex items-center gap-3 p-2.5 rounded-xl border cursor-pointer transition-all select-none ${
+            checked
+              ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-200'
+              : 'bg-slate-800/60 border-slate-700/80 hover:border-slate-600 text-slate-200'
+          }">
+            <input
+              type="checkbox"
+              data-item-id="${item.id}"
+              ${checked ? 'checked' : ''}
+              class="w-4 h-4 rounded accent-emerald-500 cursor-pointer shrink-0"
+            />
+            <div class="min-w-0 leading-tight">
+              <p class="text-sm font-bold truncate ${checked ? 'line-through opacity-80' : ''}">${item.label}</p>
+              <p class="text-xs text-slate-400 truncate">${item.sub}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('input[type="checkbox"]').forEach((checkbox) => {
+        checkbox.addEventListener('change', (e) => {
+          const id = e.target.dataset.itemId;
+          completedItems[id] = e.target.checked;
+          saveState();
+          renderItems();
+        });
+      });
+    }
+
+    // Renderizar Gimnasios
+    function renderGyms() {
+      const container = document.getElementById('gymsContainer');
+      const emptyState = document.getElementById('emptyState');
+      const searchEl = document.getElementById('searchInput');
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+
+      const filtered = GYMS_DATA.filter((gym) => {
+        const isDone = !!completedGyms[gym.num];
+        if (currentFilter === 'pending' && isDone) return false;
+        if (currentFilter === 'done' && !isDone) return false;
+
+        if (!query) return true;
+        const searchable = [
+          `#${gym.num}`,
+          String(gym.num),
+          gym.name,
+          gym.en,
+          gym.lead,
+          gym.badge || '',
+          ...gym.notes,
+          ...gym.matchups.map((m) => m.title + ' ' + m.turns.join(' ')),
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        return searchable.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      container.innerHTML = filtered
+        .map((gym) => {
+          const isDone = !!completedGyms[gym.num];
+          return `
+            <article class="gym-card rounded-2xl border transition-all overflow-hidden ${
+              isDone
+                ? 'bg-slate-900/50 border-emerald-500/40 shadow-md shadow-emerald-950/30'
+                : 'bg-slate-900/90 border-slate-800 hover:border-slate-700 shadow-lg'
+            }" data-gym-num="${gym.num}">
+              <!-- Encabezado de tarjeta -->
+              <div class="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 bg-slate-800/40 border-b border-slate-800/80">
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                  <button
+                    type="button"
+                    data-complete-btn="${gym.num}"
+                    title="Marcar gimnasio como completado"
+                    class="w-7 h-7 rounded-lg flex items-center justify-center border transition-all shrink-0 ${
+                      isDone
+                        ? 'bg-emerald-500 border-emerald-400 text-slate-950'
+                        : 'bg-slate-900 border-slate-600 text-transparent hover:border-emerald-400'
+                    }"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </button>
+
+                  <div class="min-w-0 flex-1 cursor-pointer gym-toggle" data-target="body-${gym.num}">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-md text-xs font-extrabold ${
+                        isDone ? 'bg-emerald-500/20 text-emerald-300' : 'bg-cyan-500/20 text-cyan-300'
+                      }">#${gym.num}</span>
+                      <h3 class="text-sm sm:text-base font-bold ${isDone ? 'text-emerald-200 line-through decoration-emerald-500/50' : 'text-white'}">
+                        ${gym.name}
+                      </h3>
+                      <span class="text-xs text-slate-500 font-medium">(${gym.en})</span>
+                      ${
+                        gym.badge
+                          ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">${gym.badge}</span>`
+                          : ''
+                      }
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  class="gym-toggle p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-700/60 transition-colors shrink-0"
+                  data-target="body-${gym.num}"
+                  aria-label="Expandir o contraer"
+                >
+                  <svg class="w-5 h-5 transition-transform duration-200 ${allExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Cuerpo expandible -->
+              <div id="body-${gym.num}" class="${allExpanded ? '' : 'hidden'} p-4 sm:p-5 space-y-4">
+                <!-- Inicio / Lead (verde) -->
+                <div class="px-4 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-sm sm:text-base text-emerald-200 flex flex-wrap items-center gap-2.5">
+                  <span class="font-bold text-emerald-400 uppercase tracking-wider text-xs sm:text-sm">Inicio:</span>
+                  <span class="font-bold text-white flex flex-wrap items-center gap-2">${formatLeadWithSprites(gym.lead)}</span>
+                </div>
+
+                <!-- Matchups -->
+                <div class="grid grid-cols-1 gap-3.5">
+                  ${gym.matchups
+                    .map(
+                      (m) => `
+                    <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700/70 space-y-2.5">
+                      <h4 class="text-sm sm:text-base font-bold text-amber-300 flex flex-wrap items-center gap-2">${formatMatchupTitleWithSprites(m.title)}</h4>
+                      <div class="space-y-2">
+                        ${m.turns
+                          .map(
+                            (t) => `<p class="text-sm sm:text-base text-slate-200 leading-relaxed flex flex-wrap items-center gap-1.5">${formatTurnText(t)}</p>`
+                          )
+                          .join('')}
+                        ${
+                          m.warning
+                            ? `<p class="mt-2 px-3 py-2 rounded-lg bg-rose-500/15 border border-rose-500/40 text-sm font-semibold text-rose-300">⚠ ${m.warning}</p>`
+                            : ''
+                        }
+                      </div>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+
+                <!-- Notas de objeto / curación (dorado) -->
+                ${
+                  gym.notes.length > 0
+                    ? `
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    ${gym.notes
+                      .map(
+                        (n) => `
+                      <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/35 text-sm font-semibold text-amber-200">
+                        <span class="text-amber-400">◆</span>
+                        <span>${n}</span>
+                      </div>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                `
+                    : ''
+                }
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      // Eventos de completado
+      container.querySelectorAll('[data-complete-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const num = btn.dataset.completeBtn;
+          completedGyms[num] = !completedGyms[num];
+          saveState();
+          updateProgress();
+          renderGyms();
+        });
+      });
+
+      // Eventos de expandir/contraer
+      container.querySelectorAll('.gym-toggle').forEach((el) => {
+        el.addEventListener('click', () => {
+          const body = document.getElementById(el.dataset.target);
+          if (!body) return;
+          body.classList.toggle('hidden');
+          const card = el.closest('.gym-card');
+          const icon = card.querySelector('button.gym-toggle svg');
+          if (icon) icon.classList.toggle('rotate-180');
+        });
+      });
+    }
+
+    // Selector de Themes con persistencia
+    const themeSelect = document.getElementById('themeSelect');
+    const savedTheme = localStorage.getItem('pokemmo_rerun_theme_v1') || 'dark';
+    document.body.dataset.theme = savedTheme;
+    if (themeSelect) {
+      themeSelect.value = savedTheme;
+      themeSelect.addEventListener('change', (e) => {
+        const theme = e.target.value;
+        document.body.dataset.theme = theme;
+        localStorage.setItem('pokemmo_rerun_theme_v1', theme);
+      });
+    }
+
+    // Botón desplegable para Objetos Necesarios
+    const toggleItemsBtn = document.getElementById('toggleItemsBtn');
+    const itemsPanel = document.getElementById('itemsPanel');
+    const toggleItemsIcon = document.getElementById('toggleItemsIcon');
+    if (toggleItemsBtn && itemsPanel) {
+      toggleItemsBtn.addEventListener('click', () => {
+        itemsPanel.classList.toggle('hidden');
+        if (toggleItemsIcon) toggleItemsIcon.classList.toggle('rotate-180');
+      });
+    }
+
+    // Inicializar aplicación
+    renderItems();
+    updateProgress();
+    renderGyms();
+  </script>
+</body>
+</html>
